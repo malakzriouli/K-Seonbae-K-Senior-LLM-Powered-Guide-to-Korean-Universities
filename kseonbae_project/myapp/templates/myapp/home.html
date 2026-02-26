@@ -1,0 +1,40 @@
+<!-- home.html -->
+{% extends "myapp/base.html" %}
+{% load static %}
+{# myapp/templates/myapp/home.html #}
+
+
+{% block content %}
+
+    <!-- Background image -->
+  <img src="{% static 'images/background1.png' %}" alt="Background" 
+      style="
+        position: fixed;
+        top: 0; left: 0; 
+        width: 100vw; 
+        height: 100vh; 
+        object-fit: cover; 
+        z-index: -1;
+        opacity: 0.8; /* optional for transparency */
+      ">
+
+  <div class="search-grid">
+    <div class="search-bar">
+        <form method="post">
+            {% csrf_token %}
+            <input type="text" name="query" placeholder="Sooo how can I help you today?">
+            <button type="submit">Search</button>
+        </form>
+    </div>
+  </div>
+
+  
+{% endblock %}
+
+
+<!--
+
+{% if response %}
+    <h2>Answer:</h2>
+    <p>{{ response }}</p>
+  {% endif %}-->

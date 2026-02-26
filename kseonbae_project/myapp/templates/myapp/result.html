@@ -1,0 +1,46 @@
+{# myapp/templates/myapp/result.html #}
+{% extends "myapp/base.html" %}
+
+{% block content %}
+
+  <div class="search-grid">
+    <div class="search-bar">
+        <form method="post">
+            {% csrf_token %}
+            <input type="text" name="query" placeholder="Sooo how can I help you today?">
+            <button type="submit">Search</button>
+        </form>
+    </div>
+  </div>
+
+  <div style="margin-top: 40px; display: flex; justify-content: center;">
+    <div style="
+      width: 50vw;
+      background-color: #f9f9f9;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      padding: 5px;
+      text-align: justify;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+      font-size: 16px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+    ">
+      {{ response|linebreaks }}
+    </div>
+  </div>
+{% endblock %}
+
+<!--
+  <div>
+    <h2>Answerrrr:</h2>
+    <div style="text-align: center;">
+      {{ response |linebreaks }}
+    </div>
+  </div> 
+-->
+
+
+
+
+

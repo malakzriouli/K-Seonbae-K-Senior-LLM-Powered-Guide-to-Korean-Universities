@@ -1,0 +1,50 @@
+<!-- templates/base.html -->
+{% load static %}
+
+
+
+{# myapp/templates/myapp/base.html #}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>K-SEONBAE</title>
+    <link rel="stylesheet" href="{% static 'styles.css' %}">
+</head>
+
+
+<body>
+    <!-- Background image 
+    <img src="{% static 'images/background1.png' %}" alt="Background" 
+        style="
+          position: fixed;
+          top: 0; left: 0; 
+          width: 100vw; 
+          height: 100vh; 
+          object-fit: cover; 
+          z-index: -1;
+          opacity: 0.8; /* optional for transparency */
+        ">   -->
+
+
+    <header>
+        <div class="header-grid">
+          <div class="header-content">
+            <img src="{% static 'images/logo.png' %}" alt="Logo">
+            <div class="header-text">
+              <h1>K-SEONBAE:</h1>
+              <h2>YOUR GUIDE TO KOREAN UNIVERSITIES!</h2>
+            </div>
+          </div>
+        </div>
+      </header>
+      
+
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+</body>
+</html>
+
+
